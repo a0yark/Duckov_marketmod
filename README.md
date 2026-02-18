@@ -1,180 +1,210 @@
 ﻿# Duckov Market Mod
 
-[![Repository](https://img.shields.io/badge/repo-a0yark%2FDuckov_marketmod-blue)](https://github.com/a0yark/Duckov_marketmod)
-[![Branch](https://img.shields.io/badge/branch-main-brightgreen)](https://github.com/a0yark/Duckov_marketmod/tree/main)
-[![Issues](https://img.shields.io/github/issues/a0yark/Duckov_marketmod)](https://github.com/a0yark/Duckov_marketmod/issues)
-[![Last Commit](https://img.shields.io/github/last-commit/a0yark/Duckov_marketmod)](https://github.com/a0yark/Duckov_marketmod/commits/main)
+Duckov 联机市场 Mod 源码仓库，包含 `Core` 与 `Loader` 两个项目。  
+本仓库只保留 Mod 相关内容，已经过脱敏处理，可用于二次开发与协作。
 
-Duckov 联机市场 Mod 的整理仓库（Core + Loader）。当前版本已做公开发布所需的脱敏处理，可直接用于 GitHub 协作。
-
-## 目录
-
-- [项目概览](#项目概览)
-- [仓库结构](#仓库结构)
-- [脱敏说明](#脱敏说明)
-- [快速开始](#快速开始)
-- [配置说明](#配置说明)
-- [构建与部署](#构建与部署)
-- [GitHub 协作功能](#github-协作功能)
-- [发布清单](#发布清单)
-- [常见问题](#常见问题)
-- [免责声明](#免责声明)
-
-## 项目概览
-
-- `duckmarket_core`：主逻辑，负责 UI、网络、补丁、配置、交互。
-- `duckmarket_loader`：版本检查、下载、校验、动态加载 Core。
-- `mod_assets`：`1.2.7` 目录结构和基础资源占位。
-- `DuckNewMarket.sln`：仅包含 Mod 相关项目。
-
-> [!IMPORTANT]
-> 本仓库已去除服务器登录信息和个人路径。请勿在仓库中提交真实密钥、真实服务器口令、私人路径。
-
-## 仓库结构
+## 1. 项目结构
 
 ```text
 Duckov_marketmod/
-├─ duckmarket_core/
-│  ├─ DuckMarket.Core.csproj
-│  ├─ DuckMarket/
-│  ├─ DuckMarket.Core/
-│  ├─ DuckMarket.Network/
-│  ├─ DuckMarket.Patches/
-│  └─ ...
-├─ duckmarket_loader/
-│  ├─ DuckMarket.Loader.csproj
-│  └─ DuckMarket.Loader/
+├─ duckmarket_core/                 # 主功能模块（UI、网络、Patch、配置）
+├─ duckmarket_loader/               # 加载器（版本检查、下载、校验、加载 Core）
 ├─ mod_assets/
-│  ├─ info.ini.example
-│  └─ version/1.2.7/
-├─ DuckMarket_Config.json.example
-├─ DuckNewMarket.sln
-├─ .gitignore
+│  ├─ info.ini.example              # Mod 基础配置示例
+│  └─ version/1.2.7/                # 版本目录（当前基线）
+├─ DuckMarket_Config.json.example   # 运行配置示例
+├─ DuckNewMarket.sln                # 解决方案（Core + Loader）
 └─ README.md
 ```
 
-## 脱敏说明
+## 2. 版本与目录约束
 
-- 已删除后端、SSH、个人机器路径文档。
-- 默认 API 地址已替换为示例域名：
-  - `https://api.example.com/api/v1`
-  - `wss://api.example.com/api/v1`
-- `.csproj` 里的本机绝对路径改为环境变量/构建参数。
+- 当前基线版本为 `1.2.7`。
+- 运行时核心 DLL 应放在：`version/1.2.7/`。
+- `info.ini` 里的以下字段约束：
+  - `name=DuckNewMarket.Loader` 必须保持不变。
+  - `displayName=...` 可以自定义。
 
-## 快速开始
+## 3. 环境要求
 
-### 1. 依赖要求
+### 3.1 必需软件
 
-- Windows + PowerShell
-- .NET SDK 8 或更高
-- Duckov 游戏 Managed DLL
-- Harmony `0Harmony.dll`
+- Windows 10/11
+- PowerShell 5+
+- .NET SDK 8 或更高（建议 10）
+- 已安装 `Escape from Duckov`
 
-### 2. 设置环境变量（推荐）
+### 3.2 必需依赖文件
+
+编译需要能访问以下 DLL：
+
+- 游戏 Managed 目录（`Duckov_Data\Managed`）下的一系列 Unity/游戏 DLL。
+- `0Harmony.dll`（通常来自 workshop 模组目录）。
+
+## 4. 准备本地路径
+
+请先确定以下两个路径（示例仅作参考）：
+
+- `DuckovManagedDir` 示例：`D:\steam\steamapps\common\Escape from Duckov\Duckov_Data\Managed`
+- `HarmonyDll` 示例：`D:\steam\steamapps\workshop\content\3167020\3591763519\version\1.2.7\0Harmony.dll`
+
+可先用下面命令检查路径是否存在：
 
 ```powershell
-$env:DUCKOV_MANAGED_DIR = "<SteamLibrary>\steamapps\common\Escape from Duckov\Duckov_Data\Managed"
-$env:HARMONY_DLL = "<WorkshopModDir>\version\1.2.7\0Harmony.dll"
+Test-Path "D:\steam\steamapps\common\Escape from Duckov\Duckov_Data\Managed"
+Test-Path "D:\steam\steamapps\workshop\content\3167020\3591763519\version\1.2.7\0Harmony.dll"
+```
+
+返回 `True` 才能继续。
+
+## 5. 配置编译参数（详细）
+
+项目已移除硬编码本机路径，必须通过环境变量或 `dotnet build` 参数传入。
+
+### 5.1 推荐方式：环境变量
+
+```powershell
+$env:DUCKOV_MANAGED_DIR = "D:\steam\steamapps\common\Escape from Duckov\Duckov_Data\Managed"
+$env:HARMONY_DLL = "D:\steam\steamapps\workshop\content\3167020\3591763519\version\1.2.7\0Harmony.dll"
 $env:NEWTONSOFT_JSON_DLL = "$env:DUCKOV_MANAGED_DIR\Newtonsoft.Json.dll"
 ```
 
-### 3. 编译
+### 5.2 备选方式：构建参数
 
 ```powershell
+dotnet build .\duckmarket_core\DuckMarket.Core.csproj -c Release `
+  /p:DuckovManagedDir="D:\...\Duckov_Data\Managed" `
+  /p:HarmonyDll="D:\...\0Harmony.dll"
+
+dotnet build .\duckmarket_loader\DuckMarket.Loader.csproj -c Release `
+  /p:DuckovManagedDir="D:\...\Duckov_Data\Managed"
+```
+
+## 6. 编译步骤（从零开始）
+
+在仓库根目录执行：
+
+```powershell
+dotnet restore .\DuckNewMarket.sln
 dotnet build .\duckmarket_core\DuckMarket.Core.csproj -c Release
 dotnet build .\duckmarket_loader\DuckMarket.Loader.csproj -c Release
 ```
 
-## 配置说明
+编译成功后关键输出：
 
-将 `DuckMarket_Config.json.example` 复制为 `DuckMarket_Config.json` 后修改：
+- `duckmarket_core\bin\Release\netstandard2.1\DuckNewMarket.Core.dll`
+- `duckmarket_loader\bin\Release\netstandard2.1\DuckNewMarket.Loader.dll`
 
-| 字段 | 说明 | 示例 |
-|---|---|---|
-| `ApiBaseUrl` | 后端 HTTP API | `https://api.example.com/api/v1` |
-| `WsBaseUrl` | WebSocket 基础地址 | `wss://api.example.com/api/v1` |
-| `VersionsBaseUrl` | 版本检查/下载地址 | `https://api.example.com/api/v1/versions` |
-| `AllowInsecureTlsForLoader` | 是否忽略 TLS 证书错误（生产建议 `false`） | `false` |
-| `SteamWebApiIdentity` | Steam 身份标识 | `duckmarket` |
+## 7. 组装本地 Mod 目录（详细）
 
-> [!NOTE]
-> `DuckMarket_Config.json` 已在 `.gitignore` 中忽略，不会被默认提交。
+以下用 `<GameRoot>` 代表你的游戏目录，例如：`D:\steam\steamapps\common\Escape from Duckov`。
 
-## 构建与部署
-
-### 输出文件
-
-- Loader：`duckmarket_loader\bin\Release\netstandard2.1\DuckNewMarket.Loader.dll`
-- Core：`duckmarket_core\bin\Release\netstandard2.1\DuckNewMarket.Core.dll`
-
-### 部署路径（示例）
-
-- Mod 根目录：`<GameRoot>\Duckov_Data\Mods\DuckovNewMarket\`
-- Core 目录：`<GameRoot>\Duckov_Data\Mods\DuckovNewMarket\version\1.2.7\`
-
-### info.ini 规则
-
-- 固定：`name=DuckNewMarket.Loader`
-- 可改：`displayName=...`
-
-## GitHub 协作功能
-
-本 README 使用了多个 GitHub Markdown 特性：
-
-- 徽章（Shields）
-- 目录锚点跳转
-- 提示块（`[!IMPORTANT]`、`[!NOTE]`）
-- 可折叠区域（`details/summary`）
-- 任务清单（task list）
-- Mermaid 流程图
-- 脚注
-
-### 折叠示例
-
-<details>
-<summary>点击展开：推荐的本地自检命令</summary>
+### 7.1 创建目标目录
 
 ```powershell
-rg -n -S "(password|secret|token|ssh|PRIVATE|INTERNAL)"
-git status
+$modRoot = "<GameRoot>\Duckov_Data\Mods\DuckovNewMarket"
+$coreDir = Join-Path $modRoot "version\1.2.7"
+New-Item -ItemType Directory -Force -Path $modRoot | Out-Null
+New-Item -ItemType Directory -Force -Path $coreDir | Out-Null
 ```
 
-</details>
+### 7.2 复制编译产物
 
-### 流程图示例
-
-```mermaid
-flowchart LR
-    A[编辑 Core/Loader 代码] --> B[dotnet build]
-    B --> C[复制 DLL 到 Mod 目录]
-    C --> D[启动游戏验证]
-    D --> E[提交并 push 到 GitHub]
+```powershell
+Copy-Item .\duckmarket_loader\bin\Release\netstandard2.1\DuckNewMarket.Loader.dll $modRoot -Force
+Copy-Item .\duckmarket_core\bin\Release\netstandard2.1\DuckNewMarket.Core.dll $coreDir -Force
 ```
 
-## 发布清单
+### 7.3 生成 info.ini
 
-- [ ] README 与配置说明已更新
-- [ ] 本地可编译通过（Core + Loader）
-- [ ] 未提交真实密钥/密码/私有地址
-- [ ] 版本目录符合当前策略（默认 `1.2.7`）
-- [ ] 变更已 push 到 `main`
+```powershell
+Copy-Item .\mod_assets\info.ini.example (Join-Path $modRoot "info.ini") -Force
+```
 
-## 常见问题
+然后编辑 `info.ini`，确认：
 
-### 编译时报缺少 Unity DLL
+- `name` 必须是 `DuckNewMarket.Loader`
+- `displayName` 可自定义显示名
+- `version` 保持 `1.2.7`
 
-检查 `DUCKOV_MANAGED_DIR` 是否正确指向 `Duckov_Data\Managed`。
+## 8. 配置运行参数（DuckMarket_Config.json）
 
-### 编译时报缺少 Harmony
+将示例文件复制到 Mod 根目录并改为真实地址：
 
-检查 `HARMONY_DLL` 是否正确。
+```powershell
+Copy-Item .\DuckMarket_Config.json.example "<GameRoot>\Duckov_Data\Mods\DuckovNewMarket\DuckMarket_Config.json" -Force
+```
 
-### 游戏里未加载新 DLL
+关键字段说明：
 
-先完全退出游戏，再覆盖 DLL；启动后可从日志确认是否加载成功[^playerlog]。
+- `ApiBaseUrl`: HTTP API 根地址（示例：`https://api.example.com/api/v1`）
+- `WsBaseUrl`: WebSocket 根地址（示例：`wss://api.example.com/api/v1`）
+- `VersionsBaseUrl`: 版本接口地址（示例：`https://api.example.com/api/v1/versions`）
+- `AllowInsecureTlsForLoader`: 是否忽略 TLS 证书错误（生产环境建议 `false`）
+- `SteamWebApiIdentity`: Steam 身份标识（按后端约定）
 
-[^playerlog]: Windows 日志常见位置：`C:\Users\<User>\AppData\LocalLow\TeamSoda\Duckov\Player.log`
+## 9. 启动验证（详细）
 
-## 免责声明
+### 9.1 启动前检查
 
-该仓库用于 Mod 开发与协作，请确保你的使用和分发行为符合游戏协议与当地法律。
+- 完全退出游戏后再覆盖 DLL（进程占用会导致复制失败）。
+- 确认目标目录已包含：
+  - `DuckNewMarket.Loader.dll`
+  - `version\1.2.7\DuckNewMarket.Core.dll`
+  - `info.ini`
+  - `DuckMarket_Config.json`
+
+### 9.2 启动后看日志
+
+日志位置通常为：
+
+`C:\Users\<你的用户名>\AppData\LocalLow\TeamSoda\Duckov\Player.log`
+
+可用命令快速筛选：
+
+```powershell
+Select-String -Path "$env:USERPROFILE\AppData\LocalLow\TeamSoda\Duckov\Player.log" -Pattern "Duck Market Mod Loader Awake","Version Check","Loading mod dll at path"
+```
+
+若能看到加载与版本检查相关日志，说明链路基本正常。
+
+## 10. 常见问题与处理
+
+### 10.1 编译时报找不到 UnityEngine 或 TeamSoda DLL
+
+- 原因：`DUCKOV_MANAGED_DIR` 未设置或路径错误。
+- 处理：重新设置变量并确认 `Test-Path` 为 `True`。
+
+### 10.2 编译时报找不到 0Harmony.dll
+
+- 原因：`HARMONY_DLL` 未设置或版本目录不对。
+- 处理：确认 `HARMONY_DLL` 指向真实文件。
+
+### 10.3 游戏不加载新 DLL
+
+- 原因：游戏进程占用旧文件、复制失败或目录层级错误。
+- 处理：完全退出游戏后重拷贝；检查 DLL 是否在准确目录。
+
+### 10.4 能加载但无法连接后端
+
+- 原因：`DuckMarket_Config.json` 中 API/WS 地址不正确，或证书问题。
+- 处理：校验 `ApiBaseUrl/WsBaseUrl/VersionsBaseUrl`；开发环境临时开启 `AllowInsecureTlsForLoader=true` 进行定位（生产请关闭）。
+
+## 11. 开发迭代建议流程
+
+1. 修改 `duckmarket_core` 或 `duckmarket_loader` 源码。
+2. 执行编译命令。
+3. 复制 DLL 到 Mod 目录。
+4. 启动游戏并查看 `Player.log`。
+5. 确认功能后再提交代码。
+
+## 12. 安全与脱敏规则
+
+- 禁止提交真实密码、Token、私有证书、SSH 凭据。
+- 禁止提交本机绝对路径或个人环境说明。
+- `DuckMarket_Config.json` 属于本地运行配置，不应包含生产敏感信息。
+
+## 13. License
+
+本项目使用 `MIT License`，详见仓库根目录 `LICENSE`。
+
