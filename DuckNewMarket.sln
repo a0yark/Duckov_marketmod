@@ -1,0 +1,59 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "duckmarket_core", "duckmarket_core", "{DB19CE0C-0E1E-1A79-C5AA-5BC45B742B5E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "duckmarket_loader", "duckmarket_loader", "{69483B46-10A9-22EB-F1D9-2AB66D6BAC06}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DuckMarket.Core", "duckmarket_core\DuckMarket.Core.csproj", "{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DuckMarket.Loader", "duckmarket_loader\DuckMarket.Loader.csproj", "{AAF56FD8-0616-453A-BA52-55D690F8F47F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Debug|x64.Build.0 = Debug|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Debug|x86.Build.0 = Debug|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Release|x64.ActiveCfg = Release|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Release|x64.Build.0 = Release|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Release|x86.ActiveCfg = Release|Any CPU
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9}.Release|x86.Build.0 = Release|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Debug|x64.Build.0 = Debug|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Debug|x86.Build.0 = Debug|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Release|x64.ActiveCfg = Release|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Release|x64.Build.0 = Release|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Release|x86.ActiveCfg = Release|Any CPU
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{F4B8101E-8DD2-80A4-5776-4BD6D904CCF9} = {DB19CE0C-0E1E-1A79-C5AA-5BC45B742B5E}
+		{AAF56FD8-0616-453A-BA52-55D690F8F47F} = {69483B46-10A9-22EB-F1D9-2AB66D6BAC06}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6F5756DC-A8C1-4E11-9E19-DD30094449B8}
+	EndGlobalSection
+EndGlobal

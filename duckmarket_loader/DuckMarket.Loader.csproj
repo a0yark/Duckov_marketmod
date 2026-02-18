@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>DuckNewMarket.Loader</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>annotations</Nullable>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <DuckovManagedDir Condition="'$(DuckovManagedDir)' == ''">$(DUCKOV_MANAGED_DIR)</DuckovManagedDir>
+    <NewtonsoftJsonDll Condition="'$(NewtonsoftJsonDll)' == ''">$(NEWTONSOFT_JSON_DLL)</NewtonsoftJsonDll>
+    <NewtonsoftJsonDll Condition="'$(NewtonsoftJsonDll)' == ''">$(DuckovManagedDir)\Newtonsoft.Json.dll</NewtonsoftJsonDll>
+  </PropertyGroup>
+  <Target Name="ValidateLocalReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(DuckovManagedDir)' == ''" Text="DuckovManagedDir is not set. Use /p:DuckovManagedDir=... or set DUCKOV_MANAGED_DIR." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="TeamSoda.Duckov.Core">
+      <HintPath>$(DuckovManagedDir)\TeamSoda.Duckov.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(DuckovManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(NewtonsoftJsonDll)</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

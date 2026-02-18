@@ -1,0 +1,27 @@
+# Build artifacts
+bin/
+obj/
+
+# IDE / tooling
+.vs/
+.vscode/
+*.user
+*.suo
+*.nupkg
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs / temporary files
+*.log
+*.tmp
+
+# Local runtime/config secrets
+DuckMarket_Config.json
+DuckMarket_Config.local.json
+
+# Packaging output
+artifacts/
+dist/
+release/

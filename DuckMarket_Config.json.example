@@ -1,0 +1,12 @@
+{
+  "EnableNotifications": true,
+  "NotificationSound": true,
+  "NotificationDuration": 5.0,
+  "ShowRecommendedPrice": true,
+  "EnableDebugLog": false,
+  "ApiBaseUrl": "https://api.example.com/api/v1",
+  "WsBaseUrl": "wss://api.example.com/api/v1",
+  "VersionsBaseUrl": "https://api.example.com/api/v1/versions",
+  "AllowInsecureTlsForLoader": false,
+  "SteamWebApiIdentity": "duckmarket"
+}
